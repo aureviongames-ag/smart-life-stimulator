@@ -2,610 +2,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071b12">
-  <meta name="description" content="Football Zone - Football news, live scores, fixtures and league tables.">
-  <title>Football Zone | Live Scores, News & Tables</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Football Zone - Live scores, football news, fixtures, league tables and match updates.">
+<meta name="theme-color" content="#071b12">
+<title>Football Zone | Your Football World</title>
 
-  <style>
-    :root {
-      --bg: #071b12;
-      --panel: #10291d;
-      --panel2: #163525;
-      --green: #16c784;
-      --text: #f4fff8;
-      --muted: #a8bdb0;
-      --border: #294b38;
-      --red: #ff5b5b;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    header {
-      background: #0b2418;
-      border-bottom: 1px solid var(--border);
-      padding: 18px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      color: var(--green);
-    }
-
-    .logo span { color: white; }
-
-    nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    nav a:hover { color: var(--green); }
-
-    .hero {
-      padding: 55px 6%;
-      background: linear-gradient(120deg, #0c3521, #071b12);
-    }
-
-    .hero h1 {
-      font-size: clamp(30px, 5vw, 48px);
-      margin: 0 0 12px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 600px;
-      line-height: 1.7;
-    }
-
-    .live-label {
-      color: var(--green);
-      font-weight: bold;
-      font-size: 13px;
-    }
-
-    main {
-      width: 90%;
-      max-width: 1200px;
-      margin: 30px auto;
-    }
-
-    section { margin-bottom: 40px; }
-
-    h2 {
-      font-size: 23px;
-      border-left: 4px solid var(--green);
-      padding-left: 12px;
-      margin-bottom: 20px;
-    }
-
-    .controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    select, input, button {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 14px;
-    }
-
-    select, input {
-      background: var(--panel);
-      color: white;
-    }
-
-    input {
-      flex: 1;
-      min-width: 180px;
-    }
-
-    button {
-      background: var(--green);
-      color: #052014;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:hover { opacity: .85; }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 550px;
-    }
-
-    th, td {
-      padding: 13px 12px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    th {
-      color: var(--green);
-      background: var(--panel2);
-    }
-
-    td:nth-child(2) { text-align: left; }
-
-    .match {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .team {
-      flex: 1;
-      font-weight: bold;
-    }
-
-    .team:last-child { text-align: right; }
-
-    .score {
-      font-size: 21px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
-    .status {
-      color: var(--green);
-      font-size: 12px;
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    .muted { color: var(--muted); }
-
-    .message {
-      color: var(--muted);
-      padding: 18px;
-      text-align: center;
-      background: var(--panel);
-      border-radius: 10px;
-    }
-
-    .news-title {
-      color: white;
-      font-size: 17px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .news-title:hover { color: var(--green); }
-
-    footer {
-      background: #0b2418;
-      border-top: 1px solid var(--border);
-      padding: 30px 6%;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.8;
-    }
-
-    footer a {
-      color: var(--green);
-      text-decoration: none;
-      margin: 0 8px;
-    }
-
-    @media(max-width: 600px) {
-      header { padding: 16px 5%; }
-      nav { gap: 12px; }
-      main { width: 94%; }
-      .hero { padding: 40px 5%; }
-      .match { font-size: 13px; }
-      .score { font-size: 17px; }
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:#07150f;
+  color:#fff;
+}
+a{text-decoration:none;color:inherit}
+header{
+  background:#0b2418;
+  border-bottom:1px solid #24563b;
+  padding:18px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{font-size:25px;font-weight:bold;color:#22d477}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{font-size:14px;color:#d5e8dc}
+nav a:hover{color:#22d477}
+.hero{
+  padding:65px 6%;
+  text-align:center;
+  background:linear-gradient(135deg,#103d27,#07150f);
+}
+.hero h1{font-size:clamp(32px,6vw,55px);margin-bottom:15px}
+.hero h1 span{color:#22d477}
+.hero p{color:#c0d4c8;line-height:1.7}
+.hero-buttons{margin-top:25px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-block;
+  padding:13px 19px;
+  background:#19a85d;
+  color:white;
+  border-radius:7px;
+  font-weight:bold;
+  font-size:14px;
+}
+.btn:hover{background:#128247}
+.btn.secondary{background:#183b29;border:1px solid #35734f}
+.container{width:90%;max-width:1150px;margin:35px auto}
+.section-title{
+  font-size:23px;
+  margin-bottom:18px;
+  border-left:4px solid #22d477;
+  padding-left:12px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.card{
+  background:#10291d;
+  border:1px solid #214a34;
+  padding:21px;
+  border-radius:12px;
+}
+.card h3{margin-bottom:10px;font-size:18px}
+.card p{color:#b9cbbf;font-size:14px;line-height:1.6;margin-bottom:15px}
+.card .btn{margin-top:4px}
+.live-label{color:#ff6565;font-size:12px;font-weight:bold}
+.league-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.league-card .btn{width:100%;text-align:center}
+.news-card{min-height:190px}
+.news-card p{margin-top:10px}
+section{scroll-margin-top:20px;margin-bottom:45px}
+.notice{
+  background:#152e20;
+  border-left:4px solid #22d477;
+  padding:17px;
+  border-radius:7px;
+  color:#d4e6da;
+  line-height:1.6;
+}
+footer{
+  background:#06110b;
+  border-top:1px solid #214a34;
+  padding:35px 5%;
+  text-align:center;
+  color:#a9bcae;
+}
+.footer-links{
+  display:flex;justify-content:center;gap:20px;
+  flex-wrap:wrap;margin:18px 0;
+}
+.footer-links a:hover{color:#22d477}
+footer p{font-size:13px;line-height:1.7}
+@media(max-width:600px){
+  header{justify-content:center}
+  nav{justify-content:center;gap:12px}
+  nav a{font-size:12px}
+  .hero{padding:45px 5%}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">FOOTBALL <span>ZONE</span></div>
+  <a class="logo" href="#home">⚽ FOOTBALL ZONE</a>
   <nav>
     <a href="#home">Home</a>
-    <a href="#matches">Match Centre</a>
+    <a href="#live">Live Scores</a>
+    <a href="#watch">Watch Live</a>
     <a href="#tables">Tables</a>
+    <a href="#fixtures">Fixtures</a>
     <a href="#news">News</a>
-    <a href="#search">Search</a>
+    <a href="#more">More</a>
   </nav>
 </header>
 
 <div class="hero" id="home">
-  <div class="live-label">● YOUR FOOTBALL DESTINATION</div>
-  <h1>Welcome to Football Zone</h1>
-  <p>
-    Follow football around the world. Get match updates, fixtures,
-    league standings and the latest football stories in one place.
-  </p>
+  <h1>YOUR <span>FOOTBALL</span> WORLD</h1>
+  <p>Live scores, football news, league tables, fixtures, results and everything football.</p>
+  <div class="hero-buttons">
+    <a class="btn" href="#live">Explore Live Scores</a>
+    <a class="btn secondary" href="#tables">League Tables</a>
+  </div>
 </div>
 
-<main>
+<main class="container">
 
-  <section id="matches">
-    <h2>Match Centre</h2>
-
-    <div class="controls">
-      <select id="matchLeague">
-        <option value="eng.1">Premier League</option>
-        <option value="esp.1">La Liga</option>
-        <option value="ger.1">Bundesliga</option>
-        <option value="ita.1">Serie A</option>
-        <option value="fra.1">Ligue 1</option>
-        <option value="uefa.champions">Champions League</option>
-      </select>
-      <button onclick="loadMatches()">Load Matches</button>
+<section id="live">
+  <h2 class="section-title">🔴 Live Scores & Results</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="live-label">MATCH CENTRE</span>
+      <h3>Live Football Scores</h3>
+      <p>Follow live match scores, goals and match results.</p>
+      <a class="btn" href="https://www.livescore.com/" target="_blank" rel="noopener">View Live Scores</a>
     </div>
-
-    <div id="matchesList" class="message">Loading matches...</div>
-    <p class="muted" id="matchUpdated"></p>
-  </section>
-
-  <section id="tables">
-    <h2>League Tables</h2>
-
-    <div class="controls">
-      <select id="tableLeague">
-        <option value="eng.1">Premier League</option>
-        <option value="esp.1">La Liga</option>
-        <option value="ger.1">Bundesliga</option>
-        <option value="ita.1">Serie A</option>
-        <option value="fra.1">Ligue 1</option>
-        <option value="uefa.champions">Champions League</option>
-      </select>
-      <button onclick="loadTable()">Show Table</button>
+    <div class="card">
+      <h3>ESPN Football</h3>
+      <p>Check football scores, results and match information.</p>
+      <a class="btn" href="https://www.espn.com/soccer/scoreboard" target="_blank" rel="noopener">View Scores</a>
     </div>
+  </div>
+</section>
 
-    <div id="tableArea" class="message">Loading league table...</div>
-  </section>
-
-  <section id="news">
-    <h2>Football News</h2>
-    <div id="newsList" class="message">Loading football news...</div>
-  </section>
-
-  <section id="search">
-    <h2>Football Search</h2>
-    <div class="controls">
-      <input id="searchInput" type="search"
-        placeholder="Search teams, matches or news...">
-      <button onclick="searchFootball()">Search</button>
+<section id="watch">
+  <h2 class="section-title">📺 Watch Live Football</h2>
+  <div class="notice">
+    Choose an official broadcaster or streaming service to check available live football coverage. Availability depends on your country and subscription.
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card">
+      <h3>SuperSport</h3>
+      <p>Visit SuperSport for football coverage and broadcast information.</p>
+      <a class="btn" href="https://www.supersport.com/football" target="_blank" rel="noopener">Visit SuperSport</a>
     </div>
-    <div id="searchResults" class="message">
-      Search for a team, match or news story.
+    <div class="card">
+      <h3>DStv</h3>
+      <p>Explore sports channels and streaming options.</p>
+      <a class="btn" href="https://www.dstv.com/" target="_blank" rel="noopener">Visit DStv</a>
     </div>
-  </section>
+    <div class="card">
+      <h3>UEFA Match Broadcasts</h3>
+      <p>Find official Champions League broadcast information.</p>
+      <a class="btn" href="https://www.uefa.com/uefachampionsleague/" target="_blank" rel="noopener">Visit UEFA</a>
+    </div>
+  </div>
+</section>
+
+<section id="tables">
+  <h2 class="section-title">🏆 League Tables</h2>
+  <div class="grid">
+    <div class="card league-card">
+      <h3>🏴 Premier League</h3>
+      <p>English top-flight standings.</p>
+      <a class="btn" href="https://www.premierleague.com/tables" target="_blank" rel="noopener">View Table</a>
+    </div>
+    <div class="card league-card">
+      <h3>🇪🇸 La Liga</h3>
+      <p>Spanish league standings.</p>
+      <a class="btn" href="https://www.laliga.com/en-GB/laliga-easports/standing" target="_blank" rel="noopener">View Table</a>
+    </div>
+    <div class="card league-card">
+      <h3>🇮🇹 Serie A</h3>
+      <p>Italian league standings.</p>
+      <a class="btn" href="https://www.legaseriea.it/en/serie-a/standings" target="_blank" rel="noopener">View Table</a>
+    </div>
+    <div class="card league-card">
+      <h3>🇩🇪 Bundesliga</h3>
+      <p>German league standings.</p>
+      <a class="btn" href="https://www.bundesliga.com/en/bundesliga/table" target="_blank" rel="noopener">View Table</a>
+    </div>
+    <div class="card league-card">
+      <h3>🇫🇷 Ligue 1</h3>
+      <p>French league standings.</p>
+      <a class="btn" href="https://www.ligue1.com/" target="_blank" rel="noopener">Visit Ligue 1</a>
+    </div>
+    <div class="card league-card">
+      <h3>🌍 Champions League</h3>
+      <p>European competition standings.</p>
+      <a class="btn" href="https://www.uefa.com/uefachampionsleague/standings/" target="_blank" rel="noopener">View Table</a>
+    </div>
+  </div>
+</section>
+
+<section id="fixtures">
+  <h2 class="section-title">📅 Fixtures & Results</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Upcoming Matches</h3>
+      <p>Check upcoming football matches and kick-off times.</p>
+      <a class="btn" href="https://www.espn.com/soccer/schedule" target="_blank" rel="noopener">View Fixtures</a>
+    </div>
+    <div class="card">
+      <h3>Recent Results</h3>
+      <p>See scores from recently completed matches.</p>
+      <a class="btn" href="https://www.bbc.com/sport/football/scores-fixtures" target="_blank" rel="noopener">View Results</a>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <h2 class="section-title">📰 Latest Football News</h2>
+  <div class="grid">
+    <div class="card news-card">
+      <h3>BBC Sport Football</h3>
+      <p>Football headlines, match reports and transfer updates.</p>
+      <a class="btn" href="https://www.bbc.com/sport/football" target="_blank" rel="noopener">Read News</a>
+    </div>
+    <div class="card news-card">
+      <h3>ESPN Football</h3>
+      <p>Football news, analysis and international coverage.</p>
+      <a class="btn" href="https://www.espn.com/soccer/" target="_blank" rel="noopener">Read News</a>
+    </div>
+    <div class="card news-card">
+      <h3>Sky Sports Football</h3>
+      <p>Football stories, interviews and transfer news.</p>
+      <a class="btn" href="https://www.skysports.com/football" target="_blank" rel="noopener">Read News</a>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <h2 class="section-title">⚽ More Football</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Teams & Players</h3>
+      <p>Explore football clubs, players and their profiles.</p>
+      <a class="btn" href="https://www.transfermarkt.com/" target="_blank" rel="noopener">Explore Players</a>
+    </div>
+    <div class="card">
+      <h3>Football Statistics</h3>
+      <p>Explore goals, assists, player records and statistics.</p>
+      <a class="btn" href="https://www.worldfootball.net/" target="_blank" rel="noopener">View Statistics</a>
+    </div>
+    <div class="card">
+      <h3>International Football</h3>
+      <p>Follow national teams and international competitions.</p>
+      <a class="btn" href="https://www.fifa.com/" target="_blank" rel="noopener">Visit FIFA</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Football Zone</h2>
+  <div class="card">
+    <p>Football Zone is a football information platform designed to help fans discover football news, scores, fixtures, league tables, statistics and official match coverage links.</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <h2 class="section-title">Privacy Policy</h2>
+  <div class="card">
+    <p>Football Zone respects the privacy of its visitors. This website may use third-party websites and services when visitors follow external links. Those services have their own privacy policies and terms.</p>
+    <br>
+    <p>Before collecting personal information, using analytics or displaying advertising cookies, the website owner should explain what information is collected, why it is collected and how visitors can manage their choices.</p>
+    <br>
+    <p>Visitors should avoid submitting sensitive personal information through external websites unless they trust the service.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Us</h2>
+  <div class="card">
+    <p>Have feedback, suggestions or questions about Football Zone?</p>
+    <p>Contact the Football Zone website team using the contact details provided by the website owner.</p>
+  </div>
+</section>
 
 </main>
 
 <footer>
-  <strong>FOOTBALL ZONE</strong>
-  <p>Your home for football updates.</p>
-  <a href="#home">Home</a>
-  <a href="#matches">Matches</a>
-  <a href="#tables">Tables</a>
-  <a href="#news">News</a>
-  <p>Football Zone is an independent football information website.</p>
-  <p>Match data and news links are provided by ESPN's public services.</p>
-  <p>© <span id="year"></span> Football Zone. All rights reserved.</p>
+  <div class="logo">⚽ FOOTBALL ZONE</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#contact">Contact Us</a>
+  </div>
+  <p>© 2026 Football Zone. All rights reserved.</p>
+  <p>Football Zone is an independent football information website and is not affiliated with the leagues or broadcasters linked above.</p>
 </footer>
-
-<script>
-  const API = "https://site.api.espn.com/apis/site/v2/sports/soccer";
-
-  const leagueNames = {
-    "eng.1": "Premier League",
-    "esp.1": "La Liga",
-    "ger.1": "Bundesliga",
-    "ita.1": "Serie A",
-    "fra.1": "Ligue 1",
-    "uefa.champions": "Champions League"
-  };
-
-  let matchesData = [];
-  let newsData = [];
-
-  async function getData(url) {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Data service unavailable");
-    return response.json();
-  }
-
-  function showMessage(element, message) {
-    document.getElementById(element).innerHTML =
-      '<div class="message">' + message + '</div>';
-  }
-
-  function safeText(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
-  }
-
-  async function loadMatches() {
-    const league = document.getElementById("matchLeague").value;
-    const area = document.getElementById("matchesList");
-
-    area.innerHTML = '<div class="message">Loading matches...</div>';
-
-    try {
-      const data = await getData(
-        `${API}/${league}/scoreboard?limit=100`
-      );
-
-      matchesData = data.events || [];
-
-      if (!matchesData.length) {
-        showMessage("matchesList", "No matches are currently listed.");
-        return;
-      }
-
-      area.innerHTML = matchesData.map(event => {
-        const competition = event.competitions?.[0];
-        const competitors = competition?.competitors || [];
-
-        const home = competitors.find(t => t.homeAway === "home");
-        const away = competitors.find(t => t.homeAway === "away");
-
-        const homeName = home?.team?.displayName || "Home";
-        const awayName = away?.team?.displayName || "Away";
-
-        const homeScore = home?.score ?? "-";
-        const awayScore = away?.score ?? "-";
-
-        const status = event.status?.type?.detail ||
-                       event.status?.type?.description ||
-                       "Scheduled";
-
-        return `
-          <div class="card">
-            <div class="match">
-              <div class="team">${safeText(homeName)}</div>
-              <div class="score">
-                ${safeText(homeScore)} - ${safeText(awayScore)}
-              </div>
-              <div class="team">${safeText(awayName)}</div>
-            </div>
-            <div class="status">${safeText(status)}</div>
-            <p class="muted" style="text-align:center">
-              ${safeText(event.date || "")}
-            </p>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("matchUpdated").textContent =
-        "Last updated: " + new Date().toLocaleTimeString();
-
-    } catch (error) {
-      showMessage("matchesList",
-        "We couldn't load matches right now. Please try again later.");
-    }
-  }
-
-  async function loadTable() {
-    const league = document.getElementById("tableLeague").value;
-    const area = document.getElementById("tableArea");
-
-    area.innerHTML = '<div class="message">Loading standings...</div>';
-
-    try {
-      const data = await getData(
-        `${API}/${league}/standings`
-      );
-
-      const groups = data.children || [];
-      let entries = [];
-
-      groups.forEach(group => {
-        (group.standings?.entries || []).forEach(entry => {
-          entries.push(entry);
-        });
-      });
-
-      if (!entries.length && data.standings?.entries) {
-        entries = data.standings.entries;
-      }
-
-      if (!entries.length) {
-        showMessage("tableArea",
-          "League standings are not available from the data service.");
-        return;
-      }
-
-      const rows = entries.map(entry => {
-        const team = entry.team?.displayName || "Unknown team";
-        const stats = {};
-
-        (entry.stats || []).forEach(stat => {
-          stats[stat.name] = stat.displayValue ?? stat.value ?? "-";
-        });
-
-        return `
-          <tr>
-            <td>${safeText(stats.rank || stats.played || "-")}</td>
-            <td>${safeText(team)}</td>
-            <td>${safeText(stats.gamesPlayed || stats.played || "-")}</td>
-            <td>${safeText(stats.wins || "-")}</td>
-            <td>${safeText(stats.ties || stats.draws || "-")}</td>
-            <td>${safeText(stats.losses || "-")}</td>
-            <td>${safeText(stats.points || "-")}</td>
-          </tr>
-        `;
-      }).join("");
-
-      area.innerHTML = `
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Pos</th>
-                <th>Team</th>
-                <th>P</th>
-                <th>W</th>
-                <th>D</th>
-                <th>L</th>
-                <th>Pts</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-      `;
-
-    } catch (error) {
-      showMessage("tableArea",
-        "Standings could not be loaded. Please try again later.");
-    }
-  }
-
-  async function loadNews() {
-    const area = document.getElementById("newsList");
-    area.innerHTML = '<div class="message">Loading news...</div>';
-
-    try {
-      const data = await getData(
-        "https://site.api.espn.com/apis/site/v2/sports/soccer/news"
-      );
-
-      newsData = data.articles || [];
-
-      if (!newsData.length) {
-        showMessage("newsList", "No news stories are available right now.");
-        return;
-      }
-
-      area.innerHTML = newsData.slice(0, 12).map(article => {
-        const title = article.headline || article.description || "Football story";
-        const link = article.links?.web?.href || article.links?.api?.news?.href;
-
-        return `
-          <div class="card">
-            <a class="news-title"
-               href="${safeText(link || "#")}"
-               target="_blank"
-               rel="noopener noreferrer">
-              ${safeText(title)}
-            </a>
-            <p class="muted">${safeText(article.description || "")}</p>
-          </div>
-        `;
-      }).join("");
-
-    } catch (error) {
-      showMessage("newsList",
-        "Football news is temporarily unavailable.");
-    }
-  }
-
-  function searchFootball() {
-    const query = document.getElementById("searchInput")
-      .value.trim().toLowerCase();
-
-    const area = document.getElementById("searchResults");
-
-    if (!query) {
-      area.innerHTML = '<div class="message">Enter something to search for.</div>';
-      return;
-    }
-
-    const matchResults = matchesData.filter(event => {
-      const text = JSON.stringify(event).toLowerCase();
-      return text.includes(query);
-    });
-
-    const newsResults = newsData.filter(article => {
-      return JSON.stringify(article).toLowerCase().includes(query);
-    });
-
-    let html = "";
-
-    matchResults.forEach(event => {
-      html += `
-        <div class="card">
-          <strong>${safeText(event.name || "Football match")}</strong>
-          <p class="muted">${safeText(event.date || "")}</p>
-        </div>
-      `;
-    });
-
-    newsResults.forEach(article => {
-      const link = article.links?.web?.href || "#";
-
-      html += `
-        <div class="card">
-          <a class="news-title"
-             href="${safeText(link)}"
-             target="_blank"
-             rel="noopener noreferrer">
-            ${safeText(article.headline || "Football news")}
-          </a>
-        </div>
-      `;
-    });
-
-    area.innerHTML = html ||
-      '<div class="message">No results found in the currently loaded matches and news. Try another search.</div>';
-  }
-
-  document.getElementById("searchInput").addEventListener("keydown", event => {
-    if (event.key === "Enter") searchFootball();
-  });
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  loadMatches();
-  loadTable();
-  loadNews();
-
-  setInterval(loadMatches, 60000);
-</script>
 
 </body>
 </html>
