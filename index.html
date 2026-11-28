@@ -2,453 +2,610 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07130e">
-<meta name="description" content="Football Zone - Football news, fixtures, scores and match alerts.">
-<link rel="manifest" href="/manifest.json">
-<title>Football Zone | The Home of Football</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b12">
+  <meta name="description" content="Football Zone - Football news, live scores, fixtures and league tables.">
+  <title>Football Zone | Live Scores, News & Tables</title>
 
-<style>
-:root {
-  --bg:#07130e;
-  --panel:#101f17;
-  --green:#20d879;
-  --white:#f4f7f4;
-  --muted:#a3b2a8;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:Arial,sans-serif;line-height:1.6
-}
-a{color:inherit;text-decoration:none}
-.container{width:92%;max-width:1150px;margin:auto}
-header{background:#09170f;padding:15px;position:sticky;top:0;z-index:10}
-nav{display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{font-size:22px;font-weight:bold}
-.logo span{color:var(--green)}
-.links{display:flex;gap:16px;flex-wrap:wrap}
-.links a{color:var(--muted);font-size:14px}
-button,.btn{padding:11px 16px;border:0;border-radius:7px;cursor:pointer;font-weight:bold}
-.primary{background:var(--green);color:#06140c}
-.secondary{background:#20382a;color:white}
-.hero{padding:75px 0;background:linear-gradient(120deg,#07130e,#163b25)}
-.hero h1{font-size:clamp(38px,7vw,65px);line-height:1.1}
-.hero span{color:var(--green)}
-.hero p{color:var(--muted)}
-section{padding:45px 0}
-h2{font-size:27px}
-.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
-.card{background:var(--panel);padding:18px;border-radius:12px;border:1px solid #263b2e}
-.card img{width:40px;height:40px;object-fit:contain}
-.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;margin:20px 0}
-.score{font-size:22px;font-weight:bold}
-.team{font-size:13px;font-weight:bold}
-.team img{display:block;margin:0 auto 8px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-input,select{background:var(--panel);color:white;border:1px solid #34513d;padding:11px;border-radius:7px}
-input{flex:1;min-width:150px}
-.article{background:var(--panel);padding:20px;border-radius:12px}
-.article p{color:var(--muted);font-size:14px}
-.tag{color:var(--green);font-size:12px;font-weight:bold}
-.notice{background:#183323;padding:15px;border-radius:9px;color:var(--muted)}
-footer{padding:30px 0;border-top:1px solid #263b2e;color:var(--muted)}
-@media(max-width:700px){
- nav{align-items:flex-start;flex-direction:column}
- .links{gap:12px}
- .hero{padding:50px 0}
-}
-</style>
+  <style>
+    :root {
+      --bg: #071b12;
+      --panel: #10291d;
+      --panel2: #163525;
+      --green: #16c784;
+      --text: #f4fff8;
+      --muted: #a8bdb0;
+      --border: #294b38;
+      --red: #ff5b5b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      background: #0b2418;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .logo span { color: white; }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    nav a:hover { color: var(--green); }
+
+    .hero {
+      padding: 55px 6%;
+      background: linear-gradient(120deg, #0c3521, #071b12);
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      margin: 0 0 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    .live-label {
+      color: var(--green);
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    main {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+    }
+
+    section { margin-bottom: 40px; }
+
+    h2 {
+      font-size: 23px;
+      border-left: 4px solid var(--green);
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    select, input, button {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    select, input {
+      background: var(--panel);
+      color: white;
+    }
+
+    input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    button {
+      background: var(--green);
+      color: #052014;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { opacity: .85; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 550px;
+    }
+
+    th, td {
+      padding: 13px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    th {
+      color: var(--green);
+      background: var(--panel2);
+    }
+
+    td:nth-child(2) { text-align: left; }
+
+    .match {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .team {
+      flex: 1;
+      font-weight: bold;
+    }
+
+    .team:last-child { text-align: right; }
+
+    .score {
+      font-size: 21px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .status {
+      color: var(--green);
+      font-size: 12px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .muted { color: var(--muted); }
+
+    .message {
+      color: var(--muted);
+      padding: 18px;
+      text-align: center;
+      background: var(--panel);
+      border-radius: 10px;
+    }
+
+    .news-title {
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .news-title:hover { color: var(--green); }
+
+    footer {
+      background: #0b2418;
+      border-top: 1px solid var(--border);
+      padding: 30px 6%;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    footer a {
+      color: var(--green);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    @media(max-width: 600px) {
+      header { padding: 16px 5%; }
+      nav { gap: 12px; }
+      main { width: 94%; }
+      .hero { padding: 40px 5%; }
+      .match { font-size: 13px; }
+      .score { font-size: 17px; }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-<nav class="container">
-<a href="#home" class="logo">FOOTBALL <span>ZONE</span></a>
-<div class="links">
-<a href="#home">Home</a>
-<a href="#fixtures">Scores</a>
-<a href="#watch">Watch Live</a>
-<a href="#articles">Articles</a>
-<a href="#alerts">Notifications</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-</div>
-</nav>
+  <div class="logo">FOOTBALL <span>ZONE</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#matches">Match Centre</a>
+    <a href="#tables">Tables</a>
+    <a href="#news">News</a>
+    <a href="#search">Search</a>
+  </nav>
 </header>
 
+<div class="hero" id="home">
+  <div class="live-label">● YOUR FOOTBALL DESTINATION</div>
+  <h1>Welcome to Football Zone</h1>
+  <p>
+    Follow football around the world. Get match updates, fixtures,
+    league standings and the latest football stories in one place.
+  </p>
+</div>
+
 <main>
-<section class="hero" id="home">
-<div class="container">
-<p>THE HOME OF FOOTBALL</p>
-<h1>FOOTBALL IS MORE THAN A <span>GAME.</span></h1>
-<p>Football news, live scores, fixtures, analysis and match updates.</p>
-<a href="#fixtures" class="btn primary">View Matches</a>
-</div>
-</section>
 
-<section id="fixtures">
-<div class="container">
-<h2>⚽ Fixtures & Live Scores</h2>
-<p class="muted">Football match centre</p>
+  <section id="matches">
+    <h2>Match Centre</h2>
 
-<div class="controls">
-<select id="league">
-<option value="all">All competitions</option>
-<option value="eng.1">Premier League</option>
-<option value="esp.1">La Liga</option>
-<option value="uefa.champions">Champions League</option>
-<option value="ita.1">Serie A</option>
-<option value="ger.1">Bundesliga</option>
-<option value="fra.1">Ligue 1</option>
-</select>
-<input id="search" placeholder="Search teams">
-<button class="primary" onclick="loadMatches()">Refresh</button>
-</div>
+    <div class="controls">
+      <select id="matchLeague">
+        <option value="eng.1">Premier League</option>
+        <option value="esp.1">La Liga</option>
+        <option value="ger.1">Bundesliga</option>
+        <option value="ita.1">Serie A</option>
+        <option value="fra.1">Ligue 1</option>
+        <option value="uefa.champions">Champions League</option>
+      </select>
+      <button onclick="loadMatches()">Load Matches</button>
+    </div>
 
-<div class="grid" id="matches">
-<p>Loading matches...</p>
-</div>
-<p class="muted" id="updated"></p>
-</div>
-</section>
+    <div id="matchesList" class="message">Loading matches...</div>
+    <p class="muted" id="matchUpdated"></p>
+  </section>
 
-<section id="watch">
-<div class="container">
-<h2>📺 Watch Live Matches</h2>
-<p class="muted">Find authorised match coverage.</p>
-<div class="grid" id="watchGrid"></div>
-<p class="notice">Football Zone links to official competition websites. Broadcast availability depends on your location and broadcasting rights. We do not host unauthorised streams.</p>
-</div>
-</section>
+  <section id="tables">
+    <h2>League Tables</h2>
 
-<section id="articles">
-<div class="container">
-<h2>Football Zone Originals</h2>
-<div class="grid">
+    <div class="controls">
+      <select id="tableLeague">
+        <option value="eng.1">Premier League</option>
+        <option value="esp.1">La Liga</option>
+        <option value="ger.1">Bundesliga</option>
+        <option value="ita.1">Serie A</option>
+        <option value="fra.1">Ligue 1</option>
+        <option value="uefa.champions">Champions League</option>
+      </select>
+      <button onclick="loadTable()">Show Table</button>
+    </div>
 
-<article class="article">
-<span class="tag">TACTICAL ANALYSIS</span>
-<h3>Why midfield control matters</h3>
-<p>Midfielders connect defence and attack. Their positioning, passing and awareness help teams control the rhythm of a football match.</p>
-</article>
+    <div id="tableArea" class="message">Loading league table...</div>
+  </section>
 
-<article class="article">
-<span class="tag">FOOTBALL EXPLAINER</span>
-<h3>How the high press works</h3>
-<p>A high press involves putting pressure on opponents near their own goal to force mistakes and regain possession.</p>
-</article>
+  <section id="news">
+    <h2>Football News</h2>
+    <div id="newsList" class="message">Loading football news...</div>
+  </section>
 
-<article class="article">
-<span class="tag">FOOTBALL GUIDE</span>
-<h3>Understanding football statistics</h3>
-<p>Possession, shots on target and expected goals help supporters understand how a match develops.</p>
-</article>
-
-<article class="article">
-<span class="tag">RULES EXPLAINED</span>
-<h3>Understanding the offside rule</h3>
-<p>A player being in an offside position is not automatically an offence. They must become involved in active play in the circumstances defined by the Laws of the Game.</p>
-</article>
-
-</div>
-</div>
-</section>
-
-<section id="alerts">
-<div class="container">
-<h2>🔔 Goal Notifications</h2>
-<p class="muted">Receive notifications when a score change is detected, even when the website is closed.</p>
-<button class="primary" id="enablePush">Enable Notifications</button>
-<button class="secondary" id="disablePush">Disable Notifications</button>
-<p id="pushStatus" class="notice">Checking notification support...</p>
-</div>
-</section>
-
-<section id="about">
-<div class="container">
-<h2>About Football Zone</h2>
-<p class="muted">Football Zone is an independent football website providing football information, original articles, match fixtures, scores and authorised coverage links.</p>
-</div>
-</section>
-
-<section id="contact">
-<div class="container">
-<h2>Contact Us</h2>
-<p>Email: <a href="mailto:aureviongames@gmail.com">aureviongames@gmail.com</a></p>
-</div>
-</section>
-
-<section id="privacy">
-<div class="container">
-<h2>Privacy Policy</h2>
-<p class="muted">
-Football Zone does not require account registration.
-Push notification subscriptions contain technical information
-required to deliver alerts. Visitors can unsubscribe at any time.
-Third-party services may process technical data when visitors
-access external links. Advertising and analytics policies must
-be updated if those services are introduced.
-For privacy questions contact aureviongames@gmail.com.
-</p>
-</div>
-</section>
+  <section id="search">
+    <h2>Football Search</h2>
+    <div class="controls">
+      <input id="searchInput" type="search"
+        placeholder="Search teams, matches or news...">
+      <button onclick="searchFootball()">Search</button>
+    </div>
+    <div id="searchResults" class="message">
+      Search for a team, match or news story.
+    </div>
+  </section>
 
 </main>
 
 <footer>
-<div class="container">
-© 2026 FOOTBALL ZONE. Independent football website.
-</div>
+  <strong>FOOTBALL ZONE</strong>
+  <p>Your home for football updates.</p>
+  <a href="#home">Home</a>
+  <a href="#matches">Matches</a>
+  <a href="#tables">Tables</a>
+  <a href="#news">News</a>
+  <p>Football Zone is an independent football information website.</p>
+  <p>Match data and news links are provided by ESPN's public services.</p>
+  <p>© <span id="year"></span> Football Zone. All rights reserved.</p>
 </footer>
 
 <script>
-const competitions=[
-{id:"eng.1",name:"Premier League",url:"https://www.premierleague.com/"},
-{id:"esp.1",name:"La Liga",url:"https://www.laliga.com/"},
-{id:"uefa.champions",name:"Champions League",url:"https://www.uefa.com/uefachampionsleague/"},
-{id:"ita.1",name:"Serie A",url:"https://www.legaseriea.it/"},
-{id:"ger.1",name:"Bundesliga",url:"https://www.bundesliga.com/"},
-{id:"fra.1",name:"Ligue 1",url:"https://www.ligue1.com/"}
-];
+  const API = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 
-let matches=[];
-
-function make(tag,cls,text){
- const e=document.createElement(tag);
- if(cls)e.className=cls;
- if(text!==undefined)e.textContent=text;
- return e;
-}
-
-function safeUrl(url){
- try{
-  const u=new URL(url);
-  return u.protocol==="https:"?u.href:"";
- }catch{return ""}
-}
-
-async function fetchCompetition(comp){
- const response=await fetch(
- `https://site.api.espn.com/apis/site/v2/sports/soccer/${comp.id}/scoreboard`
- );
- if(!response.ok)throw Error("Feed unavailable");
- const data=await response.json();
-
- return (data.events||[]).map(event=>{
-  const teams=event.competitions?.[0]?.competitors||[];
-  const home=teams.find(t=>t.homeAway==="home");
-  const away=teams.find(t=>t.homeAway==="away");
-  if(!home||!away)return null;
-
-  return {
-   event,
-   league:comp.name,
-   home:{
-    name:home.team.displayName,
-    logo:home.team.logo,
-    score:home.score
-   },
-   away:{
-    name:away.team.displayName,
-    logo:away.team.logo,
-    score:away.score
-   }
+  const leagueNames = {
+    "eng.1": "Premier League",
+    "esp.1": "La Liga",
+    "ger.1": "Bundesliga",
+    "ita.1": "Serie A",
+    "fra.1": "Ligue 1",
+    "uefa.champions": "Champions League"
   };
- }).filter(Boolean);
-}
 
-function renderMatches(){
- const box=document.getElementById("matches");
- box.replaceChildren();
+  let matchesData = [];
+  let newsData = [];
 
- const selected=document.getElementById("league").value;
- const query=document.getElementById("search").value.toLowerCase();
-
- const filtered=matches.filter(m=>{
-  const correctLeague=selected==="all"||
-   competitions.find(c=>c.name===m.league)?.id===selected;
-  const correctTeam=(m.home.name+" "+m.away.name).toLowerCase().includes(query);
-  return correctLeague&&correctTeam;
- });
-
- if(!filtered.length){
-  box.append(make("p","notice","No matches found."));
-  return;
- }
-
- filtered.sort((a,b)=>new Date(a.event.date)-new Date(b.event.date));
-
- filtered.forEach(m=>{
-  const card=make("div","card");
-  card.append(make("b","tag",m.league));
-  card.append(make("p","muted",m.event.status?.type?.shortDetail||"Match"));
-
-  const row=make("div","teams");
-
-  function team(t){
-   const div=make("div","team");
-   const src=safeUrl(t.logo);
-   if(src){
-    const img=make("img");
-    img.src=src;
-    img.alt="";
-    div.append(img);
-   }
-   div.append(make("div","",t.name));
-   return div;
+  async function getData(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Data service unavailable");
+    return response.json();
   }
 
-  row.append(
-   team(m.home),
-   make("div","score",m.home.score!=null&&m.away.score!=null?
-   `${m.home.score} - ${m.away.score}`:"VS"),
-   team(m.away)
-  );
-
-  card.append(row);
-  card.append(make("p","muted",
-   new Date(m.event.date).toLocaleString("en-NG",{timeZone:"Africa/Lagos"})
-  ));
-
-  const comp=competitions.find(c=>c.name===m.league);
-  if(comp){
-   const link=make("a","tag","Official coverage ↗");
-   link.href=comp.url;
-   link.target="_blank";
-   link.rel="noopener noreferrer";
-   card.append(link);
+  function showMessage(element, message) {
+    document.getElementById(element).innerHTML =
+      '<div class="message">' + message + '</div>';
   }
 
-  box.append(card);
- });
-}
+  function safeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
 
-async function loadMatches(){
- const box=document.getElementById("matches");
- box.replaceChildren(make("p","notice","Loading football matches..."));
+  async function loadMatches() {
+    const league = document.getElementById("matchLeague").value;
+    const area = document.getElementById("matchesList");
 
- const results=await Promise.allSettled(
-  competitions.map(fetchCompetition)
- );
+    area.innerHTML = '<div class="message">Loading matches...</div>';
 
- matches=[];
- let errors=0;
+    try {
+      const data = await getData(
+        `${API}/${league}/scoreboard?limit=100`
+      );
 
- results.forEach(r=>{
-  if(r.status==="fulfilled")matches.push(...r.value);
-  else errors++;
- });
+      matchesData = data.events || [];
 
- renderMatches();
+      if (!matchesData.length) {
+        showMessage("matchesList", "No matches are currently listed.");
+        return;
+      }
 
- document.getElementById("updated").textContent=
- "Last checked: "+new Date().toLocaleTimeString("en-NG")+
- (errors?` · ${errors} feed(s) unavailable.`:"");
-}
+      area.innerHTML = matchesData.map(event => {
+        const competition = event.competitions?.[0];
+        const competitors = competition?.competitors || [];
 
-document.getElementById("league").onchange=renderMatches;
-document.getElementById("search").oninput=renderMatches;
+        const home = competitors.find(t => t.homeAway === "home");
+        const away = competitors.find(t => t.homeAway === "away");
 
-const watchGrid=document.getElementById("watchGrid");
+        const homeName = home?.team?.displayName || "Home";
+        const awayName = away?.team?.displayName || "Away";
 
-competitions.forEach(comp=>{
- const card=make("div","card");
- card.append(make("h3","",comp.name));
- card.append(make("p","muted","Find authorised broadcast information."));
- const link=make("a","btn primary","Find Coverage ↗");
- link.href=comp.url;
- link.target="_blank";
- link.rel="noopener noreferrer";
- card.append(link);
- watchGrid.append(card);
-});
+        const homeScore = home?.score ?? "-";
+        const awayScore = away?.score ?? "-";
 
-loadMatches();
-setInterval(loadMatches,60000);
+        const status = event.status?.type?.detail ||
+                       event.status?.type?.description ||
+                       "Scheduled";
 
-// Push notifications
-let registration;
-let publicKey;
+        return `
+          <div class="card">
+            <div class="match">
+              <div class="team">${safeText(homeName)}</div>
+              <div class="score">
+                ${safeText(homeScore)} - ${safeText(awayScore)}
+              </div>
+              <div class="team">${safeText(awayName)}</div>
+            </div>
+            <div class="status">${safeText(status)}</div>
+            <p class="muted" style="text-align:center">
+              ${safeText(event.date || "")}
+            </p>
+          </div>
+        `;
+      }).join("");
 
-function decodeKey(key){
- const padding="=".repeat((4-key.length%4)%4);
- const raw=atob((key+padding).replace(/-/g,"+").replace(/_/g,"/"));
- return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
-}
+      document.getElementById("matchUpdated").textContent =
+        "Last updated: " + new Date().toLocaleTimeString();
 
-async function setupPush(){
- if(!("serviceWorker" in navigator)||!("PushManager" in window)){
-  document.getElementById("pushStatus").textContent=
-   "Your browser does not support push notifications.";
-  return;
- }
+    } catch (error) {
+      showMessage("matchesList",
+        "We couldn't load matches right now. Please try again later.");
+    }
+  }
 
- try{
-  registration=await navigator.serviceWorker.register("/sw.js");
-  const response=await fetch("/api/push/public-key");
-  if(!response.ok)throw Error("Server push configuration missing");
-  const data=await response.json();
-  publicKey=data.publicKey;
+  async function loadTable() {
+    const league = document.getElementById("tableLeague").value;
+    const area = document.getElementById("tableArea");
 
-  document.getElementById("pushStatus").textContent=
-   "Notification service ready. You can subscribe.";
- }catch(error){
-  document.getElementById("pushStatus").textContent=
-   "Push service not configured: "+error.message;
- }
-}
+    area.innerHTML = '<div class="message">Loading standings...</div>';
 
-document.getElementById("enablePush").onclick=async()=>{
- try{
-  if(!registration)await setupPush();
-  if(!publicKey)throw Error("Push server needs VAPID keys.");
+    try {
+      const data = await getData(
+        `${API}/${league}/standings`
+      );
 
-  const permission=await Notification.requestPermission();
-  if(permission!=="granted")throw Error("Notification permission denied.");
+      const groups = data.children || [];
+      let entries = [];
 
-  const subscription=await registration.pushManager.subscribe({
-   userVisibleOnly:true,
-   applicationServerKey:decodeKey(publicKey)
+      groups.forEach(group => {
+        (group.standings?.entries || []).forEach(entry => {
+          entries.push(entry);
+        });
+      });
+
+      if (!entries.length && data.standings?.entries) {
+        entries = data.standings.entries;
+      }
+
+      if (!entries.length) {
+        showMessage("tableArea",
+          "League standings are not available from the data service.");
+        return;
+      }
+
+      const rows = entries.map(entry => {
+        const team = entry.team?.displayName || "Unknown team";
+        const stats = {};
+
+        (entry.stats || []).forEach(stat => {
+          stats[stat.name] = stat.displayValue ?? stat.value ?? "-";
+        });
+
+        return `
+          <tr>
+            <td>${safeText(stats.rank || stats.played || "-")}</td>
+            <td>${safeText(team)}</td>
+            <td>${safeText(stats.gamesPlayed || stats.played || "-")}</td>
+            <td>${safeText(stats.wins || "-")}</td>
+            <td>${safeText(stats.ties || stats.draws || "-")}</td>
+            <td>${safeText(stats.losses || "-")}</td>
+            <td>${safeText(stats.points || "-")}</td>
+          </tr>
+        `;
+      }).join("");
+
+      area.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pos</th>
+                <th>Team</th>
+                <th>P</th>
+                <th>W</th>
+                <th>D</th>
+                <th>L</th>
+                <th>Pts</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+
+    } catch (error) {
+      showMessage("tableArea",
+        "Standings could not be loaded. Please try again later.");
+    }
+  }
+
+  async function loadNews() {
+    const area = document.getElementById("newsList");
+    area.innerHTML = '<div class="message">Loading news...</div>';
+
+    try {
+      const data = await getData(
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/news"
+      );
+
+      newsData = data.articles || [];
+
+      if (!newsData.length) {
+        showMessage("newsList", "No news stories are available right now.");
+        return;
+      }
+
+      area.innerHTML = newsData.slice(0, 12).map(article => {
+        const title = article.headline || article.description || "Football story";
+        const link = article.links?.web?.href || article.links?.api?.news?.href;
+
+        return `
+          <div class="card">
+            <a class="news-title"
+               href="${safeText(link || "#")}"
+               target="_blank"
+               rel="noopener noreferrer">
+              ${safeText(title)}
+            </a>
+            <p class="muted">${safeText(article.description || "")}</p>
+          </div>
+        `;
+      }).join("");
+
+    } catch (error) {
+      showMessage("newsList",
+        "Football news is temporarily unavailable.");
+    }
+  }
+
+  function searchFootball() {
+    const query = document.getElementById("searchInput")
+      .value.trim().toLowerCase();
+
+    const area = document.getElementById("searchResults");
+
+    if (!query) {
+      area.innerHTML = '<div class="message">Enter something to search for.</div>';
+      return;
+    }
+
+    const matchResults = matchesData.filter(event => {
+      const text = JSON.stringify(event).toLowerCase();
+      return text.includes(query);
+    });
+
+    const newsResults = newsData.filter(article => {
+      return JSON.stringify(article).toLowerCase().includes(query);
+    });
+
+    let html = "";
+
+    matchResults.forEach(event => {
+      html += `
+        <div class="card">
+          <strong>${safeText(event.name || "Football match")}</strong>
+          <p class="muted">${safeText(event.date || "")}</p>
+        </div>
+      `;
+    });
+
+    newsResults.forEach(article => {
+      const link = article.links?.web?.href || "#";
+
+      html += `
+        <div class="card">
+          <a class="news-title"
+             href="${safeText(link)}"
+             target="_blank"
+             rel="noopener noreferrer">
+            ${safeText(article.headline || "Football news")}
+          </a>
+        </div>
+      `;
+    });
+
+    area.innerHTML = html ||
+      '<div class="message">No results found in the currently loaded matches and news. Try another search.</div>';
+  }
+
+  document.getElementById("searchInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") searchFootball();
   });
 
-  const response=await fetch("/api/push/subscribe",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(subscription)
-  });
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-  if(!response.ok)throw Error("Subscription could not be saved.");
+  loadMatches();
+  loadTable();
+  loadNews();
 
-  document.getElementById("pushStatus").textContent=
-   "Notifications enabled successfully!";
- }catch(error){
-  document.getElementById("pushStatus").textContent=error.message;
- }
-};
-
-document.getElementById("disablePush").onclick=async()=>{
- try{
-  const sub=await registration?.pushManager.getSubscription();
-  if(sub){
-   await fetch("/api/push/unsubscribe",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({endpoint:sub.endpoint})
-   });
-   await sub.unsubscribe();
-  }
-  document.getElementById("pushStatus").textContent=
-   "Notifications disabled.";
- }catch(error){
-  document.getElementById("pushStatus").textContent=error.message;
- }
-};
-
-setupPush();
+  setInterval(loadMatches, 60000);
 </script>
+
 </body>
 </html>
