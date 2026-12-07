@@ -4,13 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="description" content="Football Zone - Live scores, football news, fixtures, league tables, match updates and sports advertising partnerships.">
 <meta name="theme-color" content="#071b12">
 <link rel="manifest" href="/manifest.json">
-
-<meta name="google-site-verification" content="vPnZvdPXNnSGXQo630XAGXZHv5qAVeRSWsoKLCRDzSE" />
-
+<meta name="google-site-verification" content="vPnZvdPXNnSGXQo630XAGXZHv5qAVeRSWsoKLCRDzSE">
 <title>Football Zone | Your Football World</title>
 
 <style>
@@ -400,6 +397,17 @@ contactForm.addEventListener("submit", async function(event) {
         sendButton.textContent = "Send Message";
     }
 });
+</script>
+
+<!-- Football Zone PWA service worker registration -->
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js")
+            .then(() => console.log("Football Zone service worker registered"))
+            .catch(error => console.error("Service Worker error:", error));
+    });
+}
 </script>
 
 </body>
